@@ -1,0 +1,209 @@
+const projects = {
+  robot: {
+    name: "Bio-inspired robot",
+    category: "Robotics",
+    tools: "SolidWorks, Python, 3D printing",
+    summary: "Rebuilding a six-legged robot that can right itself on uneven ground.",
+    intro: "A cockroach can use its wings to get back on its feet. At the Johns Hopkins Terradynamics Lab, I helped rebuild Omni-Roach, a six-legged robot with a pair of moving shells. We started from a graduate student’s earlier design.",
+    cover: "robot",
+    media: [
+      ["robot-demo", "Rollover test on grass. The robot rises onto its side, swings its weighted tail and rolls upright.", "robot-demo.mp4"],
+      ["robot", "The drive base with six motors, curved legs and onboard batteries."],
+      ["robot-cad", "SolidWorks model of the drive base. The homepage illustration is based on this assembly."],
+      ["robot-legs", "The curved legs and motors beneath the raised shell."],
+      ["robot-rocks", "Testing the robot against a rock on uneven ground."]
+    ],
+    heading: "From chassis to controls",
+    body: [
+      "I revised the chassis in SolidWorks, machined metal components and 3D printed plastic parts. I wired the motors and power supply, then wrote Python controls for both keyboard input and programmed movements.",
+      "Testing on uneven terrain informed the next chassis changes. I also led the mechanical work to integrate force sensing and helped synchronize 12 cameras so our team could study motion from multiple angles."
+    ]
+  },
+  wind: {
+    name: "Savonius wind turbine",
+    category: "Energy",
+    tools: "Fluid dynamics, 3D printing, wind tunnel testing",
+    summary: "Testing whether a blade inspired by bird feathers can reduce drag.",
+    intro: "Birds spread their feathers on the upstroke to let air through. Our senior design team explored whether the same idea could help a vertical-axis wind turbine. We wanted a blade that catches air as it advances and lets air through as it returns.",
+    media: [
+      ["flow", "Our team’s simulated airflow around a blade with 20 semicircular baffles."],
+      ["turbine", "A perforated test rotor with rows of small baffles."],
+      ["rotor", "The test fixture holds the rotor in the wind tunnel."]
+    ],
+    heading: "What happened in the tunnel",
+    body: [
+      "We compared modular, 3D-printed rotors against a conventional Savonius rotor. The conventional rotor spun faster across the wind speeds we tested. At 10.2 m/s it reached about 678 rpm, compared with 273 and 294 rpm for the two baffled designs.",
+      "Rotational speed tells only part of the story. Measuring torque under load is the next step toward comparing power output."
+    ]
+  },
+  wood: {
+    name: "Custom woodwork",
+    category: "Design",
+    tools: "SolidWorks, carpentry, woodturning",
+    summary: "Custom carpentry for clients and a set of four bowls I turned on a lathe.",
+    intro: "At Amy’s Custom Woodwork, I used SolidWorks to show clients how a piece would look and to give the shop a cut list and reference dimensions. I also helped build the pieces.",
+    media: [
+      ["steps", "Finished porch steps and railing in Rhode Island."],
+      ["stair-cad", "My SolidWorks model of the steps and railing."],
+      ["shower", "The completed outdoor shower enclosure with a curved gate."],
+      ["cabinet", "My corner cabinet model shows the shelving, hanging space and drawers."],
+      ["cabinet-shop", "An unfinished cabinet in the shop. The open front shows how the divider and shelves create storage spaces of different heights."],
+      ["turned-bowls", "Four bowls I turned on a lathe. The profiles are similar, but the grain gives each rim a different pattern."]
+    ],
+    heading: "Design decisions before the first cut",
+    body: [
+      "For the porch, I had to account for the weight of a person on the steps, the available space and code requirements. For an outdoor shower, I tried several ways to attach the slats to the walls.",
+      "A custom cabinet gave me a different problem. The client needed to compare storage layouts. Showing the inside and outside of two designs made those choices visible before fabrication."
+    ]
+  },
+  crane: {
+    name: "Geared crane",
+    category: "Design",
+    tools: "SolidWorks, machining, laser cutting",
+    summary: "Designing a two-stage gearbox to lift a 10 lb load.",
+    intro: "For a mechanics-based design course, our team built a small crane powered by a DC motor. I calculated the drivetrain, designed the gears and mounting brackets, and put the assembly together in CAD.",
+    media: [["crane", "My exploded assembly drawing with the boom profiles, shafts, gears, brackets and motor."]],
+    heading: "Where the extra minute went",
+    body: [
+      "I laser-cut the gears and machined the brackets and shafts. The two stages multiplied motor torque by about 10.56 before losses. We adjusted the brackets and spacers until the shafts could turn freely.",
+      "We predicted about 23 seconds to lift the load one inch. The crane lifted 10 lb in just under 86 seconds. For at least the first 50 seconds, the nylon line stretched while the weight stayed still. I’d test a lower-stretch line before changing the gear ratio."
+    ]
+  },
+  radio: {
+    name: "FM radio receiver",
+    category: "Electronics",
+    tools: "Circuit design, prototyping, instrumentation",
+    summary: "Building a tuning circuit with a hand-wound coil and a homemade capacitor.",
+    intro: "Our electronics team built a receiver to turn a weak radio signal into sound. We made the antenna, wound a copper coil and built a variable capacitor from metal plates.",
+    media: [
+      ["circuit", "Testing the breadboard circuit with the speaker and homemade tuning components."],
+      ["capacitor", "Metal plates and screws let us adjust the capacitor spacing."],
+      ["radio", "A rendering of the circuit board layout."]
+    ],
+    heading: "What we could hear",
+    body: [
+      "We measured an audio-frequency signal on the oscilloscope and heard static from the speaker. We couldn’t tune in a clear station. Even touching the inductor changed the output, which showed us how sensitive the circuit was to small changes in its components."
+    ]
+  },
+  grid: {
+    name: "New York grid model",
+    category: "Energy",
+    tools: "MATLAB, MATPOWER, optimal power flow",
+    summary: "Modeling new data center demand and offshore wind across 11 load zones.",
+    intro: "A teammate and I used MATPOWER to explore how data center growth and offshore wind could affect New York’s electrical grid. We adapted Cornell’s NYgrid test system and modeled four representative days each for 2026, 2030 and 2035.",
+    media: [
+      ["grid", "Modeled generation and imports over a July peak day in the 2026 case."],
+      ["demand", "Energy demand left unmet across the 96 hours modeled for each year."],
+      ["cost", "Modeled production costs over the same hours, excluding penalties for unmet demand."]
+    ],
+    heading: "Where wind helped",
+    body: [
+      "In our 2035 data center scenario, adding offshore wind reduced unmet demand from 47.3 to 26.2 GWh across the four modeled days.",
+      "We held the transmission network fixed, which limited how much of the extra generation could reach areas of high demand. A full-year study would need a wider range of weather and demand conditions."
+    ]
+  }
+};
+
+const tiles = document.querySelector('#tiles');
+const dialog = document.querySelector('dialog');
+const viewer = document.querySelector('#viewer');
+const story = document.querySelector('#story');
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('nav');
+const filters = document.querySelector('.filters');
+const asset = name => 'assets/' + name + '.webp';
+
+function render(category) {
+  const entries = Object.entries(projects).filter(([,p]) => category === 'All' || category === p.category);
+  tiles.innerHTML = entries.map(([id,p]) => `
+    <a href="#project/${id}" class="tile" data-project="${id}" aria-haspopup="dialog">
+      <span class="cover"><img src="${asset(p.cover || p.media[0][0])}" alt="" loading="lazy">${p.media[0][2] ? '<span class="video-label">Video</span>' : ''}</span>
+      <span class="tag">${p.category}</span>
+      <span class="title">${p.name}<svg class="open" aria-hidden="true"><use href="#plus"/></svg></span>
+      <span class="summary">${p.summary}</span>
+    </a>`).join('');
+  document.querySelector('#count').textContent = entries.length + (entries.length === 1 ? ' project' : ' projects');
+}
+render('All');
+filters.addEventListener('click', e => {
+  if (!e.target.matches('button')) return;
+  for (const btn of filters.children) btn.setAttribute('aria-pressed',btn === e.target);
+  render(e.target.textContent);
+});
+
+function showProject(id) {
+  const p = projects[id];
+  const thumbnails = p.media.length === 1 ? '' : p.media.map(([src,alt,video],i) =>
+    `<button type="button" class="${video ? 'video-thumb' : ''}" aria-label="View ${video ? 'video' : 'image'}. ${alt}" data-item="${i}"><img alt="" src="${asset(src)}"></button>`).join('');
+  story.innerHTML = `<div class="tools">${p.tools}</div>
+    <h2 id="project-title">${p.name}</h2><p>${p.intro}</p>
+    <div class="gallery"><figure aria-live="polite"></figure><div class="thumbs">${thumbnails}</div></div>
+    <h3 class="story-label">${p.heading}</h3>${p.body.map(t => '<p>'+t+'</p>').join('')}`;
+  function select(i) {
+    const [src,caption,video] = p.media[i];
+    story.querySelector('figure').innerHTML = video
+      ? `<video aria-label="${caption}" controls playsinline muted preload="metadata" poster="${asset(src)}" src="assets/${video}"></video><figcaption>${caption}</figcaption>`
+      : `<button class="expand" aria-label="View full size"><img alt="${caption}" src="${asset(src)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></span></button><figcaption>${caption}</figcaption>`;
+    story.querySelectorAll('[data-item]').forEach(el => el.setAttribute('aria-pressed', Number(el.dataset.item) === i));
+  }
+  story.querySelectorAll('[data-item]').forEach(el => el.onclick = () => select(Number(el.dataset.item)));
+  select(0);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded',open);
+  nav.classList.toggle('shown',open);
+}
+document.addEventListener('click', e => {
+  const trigger = e.target.closest('[data-project]');
+  if (trigger && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    history.pushState({project:true},'',trigger.hash);
+    showProject(trigger.dataset.project);
+  }
+  if (e.target.closest('.menu')) toggleMenu(!nav.classList.contains('shown'));
+  else toggleMenu(false);
+  if (viewer.open) {
+    viewer.close();
+  } else if (e.target.closest('.expand')) {
+    const picture = story.querySelector('.expand img');
+    const enlarged = viewer.querySelector('img') || viewer.appendChild(new Image());
+    enlarged.src = picture.src;
+    enlarged.alt = picture.alt;
+    viewer.showModal();
+  } else if (e.target === dialog || e.target.closest('.close')) dialog.close();
+});
+dialog.addEventListener('close', () => {
+  story.replaceChildren();
+  if (!location.hash.startsWith('#project/')) return;
+  if (history.state?.project) history.back();
+  else history.replaceState(null, '', '#projects');
+});
+function followLink() {
+  if (viewer.open) viewer.close();
+  const id = location.hash.slice('#project/'.length);
+  if (location.hash.startsWith('#project/') && Object.hasOwn(projects,id)) {
+    if (!history.state?.project) document.querySelector('#projects').scrollIntoView({behavior:'instant'});
+    showProject(id);
+  } else if (dialog.open) dialog.close();
+}
+window.addEventListener('popstate',followLink);
+followLink();
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('shown')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+function currentSection() {
+  const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const links = [...nav.children];
+  const current = end ? links.at(-1) : links.filter(link => document.querySelector(link.hash).getBoundingClientRect().top < 130).pop();
+  links.forEach(link => {
+    if (link === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll',currentSection,{passive:true});
+currentSection();
