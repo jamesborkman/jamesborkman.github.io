@@ -7,40 +7,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>James Borkman | Mechanical Engineering</title>
 <meta name="description" content="Mechanical engineering projects and experience from James Borkman at Johns Hopkins University, including bio-inspired robotics, wind energy and mechanical design.">
-<meta name="theme-color" content="#0d1015">
+<meta name="theme-color" content="#0c1117">
 <link rel="icon" href="data:,">
 <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="projects.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="projects.js?v=2"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
 <symbol id="cube" viewBox="0 0 24 24"><path d="M2.8 7 12 1.8 21.2 7v10L12 22.2 2.8 17Zm0 0L12 12l9.2-5M12 12v10M7.4 4.4l9.2 5.1"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <div class="wrap bar">
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
 <nav id="navigation" aria-label="Main"><a href="#top">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <a class="btn resume" href="James-Borkman-Resume.pdf" download="James_BorkmanE.pdf">Résumé <svg aria-hidden="true"><use href="#download"/></svg></a>
-<button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
 </div>
 </header>
 <main id="main">
 <section class="hero">
 <div class="wrap intro">
 <div class="bio">
-<div class="kicker">Mechanical Engineering</div>
-<h1>James Borkman<span>.</span></h1>
-<p>I study mechanical engineering at <strong>Johns Hopkins University</strong>, where I design, build, and test six-legged robots and wind turbines.</p>
-<div class="actions"><a class="btn primary" href="#projects">View projects</a><a class="btn secondary" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a></div>
+<div class="kicker">Mechanical engineering</div>
+<h1>James <span>Borkman</span></h1>
+<p>I design, build, and test six-legged robots and wind turbines at <strong>Johns Hopkins University</strong>.</p>
+<div class="actions"><a class="btn primary" href="#projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a><a class="btn secondary" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a></div>
 </div>
-<a href="#project/robot" class="sketch" data-project="robot" aria-haspopup="dialog" aria-label="Explore the bio-inspired robot project">
-<img src="assets/drive-sketch.webp" width="1536" height="1024" fetchpriority="high" alt="Blue technical illustration of the six-legged robot drive assembly">
-<span class="caption"><svg aria-hidden="true"><use href="#cube"/></svg>Bio-inspired robot <i>/</i> Drive assembly</span>
+<div class="sketch">
+<div class="assembly">
+<a href="#project/robot" class="drawing" data-project="robot" aria-haspopup="dialog" aria-label="Explore the Omni-Roach robot project">
+<img src="assets/drive-sketch.webp" width="1536" height="1024" fetchpriority="high" alt="Technical illustration of the six-legged robot’s drive assembly">
 </a>
+<svg class="leaders" aria-hidden="true" viewBox="0 0 600 360">
+<path d="M298 119 386 31H565M194 218 112 300H23"/>
+<circle cx="298" cy="119" r="5"/><circle cx="194" cy="218" r="5"/>
+</svg>
+<a class="part motors" href="#project/robot/robot" data-project="robot" aria-label="Drive motors, open prototype photo" aria-haspopup="dialog">Drive motors <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="part legs" href="#project/robot/robot-legs" data-project="robot" aria-label="Curved legs, open close-up photo" aria-haspopup="dialog">Curved legs <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<a href="#project/robot" class="caption" data-project="robot" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#cube"/></svg>Omni-Roach <i>/</i> Drive assembly</a>
+</div>
 </div>
 </section>
 <section class="wrap section projects" id="projects">
@@ -71,8 +83,8 @@
 </main>
 <footer id="contact"><div class="wrap">
 <div class="reach"><div><h2>Get in touch</h2><a class="email" href="mailto:jborkma1@jh.edu">jborkma1@jh.edu</a></div>
-<div class="actions"><a class="btn" href="https://www.linkedin.com/in/james-borkmanb8/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="James-Borkman-Resume.pdf" download="James_BorkmanE.pdf">Résumé <svg aria-hidden="true"><use href="#download"/></svg></a></div></div>
-<div class="fine"><span>© 2026 James Borkman</span><a href="#top">Back to top</a></div>
+<div class="actions"><a class="btn" href="https://www.linkedin.com/in/james-borkmanb8/" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn" href="James-Borkman-Resume.pdf" download="James_BorkmanE.pdf">Résumé <svg aria-hidden="true"><use href="#download"/></svg></a></div></div>
+<div class="fine"><span>© 2026 James Borkman</span><a href="#top">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a></div>
 </div></footer>
 <dialog aria-labelledby="project-title">
 <div class="dialog-inner"><button class="close" aria-label="Close project"><svg aria-hidden="true"><use href="#plus"/></svg></button><div id="story"></div></div>

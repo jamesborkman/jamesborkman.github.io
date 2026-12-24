@@ -19,43 +19,6 @@ const projects = {
       "Testing on uneven terrain informed the next chassis changes. I also led the mechanical work to integrate force sensing and helped synchronize 12 cameras so our team could study motion from multiple angles."
     ]
   },
-  wind: {
-    name: "Savonius wind turbine",
-    category: "Energy",
-    tools: "Fluid dynamics, 3D printing, wind tunnel testing",
-    summary: "Testing whether a blade inspired by bird feathers can reduce drag.",
-    intro: "Birds spread their feathers on the upstroke to let air through. Our senior design team explored whether the same idea could help a vertical-axis wind turbine. We wanted a blade that catches air as it advances and lets air through as it returns.",
-    media: [
-      ["flow", "Our team’s simulated airflow around a blade with 20 semicircular baffles."],
-      ["turbine", "A perforated test rotor with rows of small baffles."],
-      ["rotor", "The test fixture holds the rotor in the wind tunnel."]
-    ],
-    heading: "What happened in the tunnel",
-    body: [
-      "We compared modular, 3D-printed rotors against a conventional Savonius rotor. The conventional rotor spun faster across the wind speeds we tested. At 10.2 m/s it reached about 678 rpm, compared with 273 and 294 rpm for the two baffled designs.",
-      "Rotational speed tells only part of the story. Measuring torque under load is the next step toward comparing power output."
-    ]
-  },
-  wood: {
-    name: "Custom woodwork",
-    category: "Design",
-    tools: "SolidWorks, carpentry, woodturning",
-    summary: "Custom carpentry for clients and a set of four bowls I turned on a lathe.",
-    intro: "At Amy’s Custom Woodwork, I used SolidWorks to show clients how a piece would look and to give the shop a cut list and reference dimensions. I also helped build the pieces.",
-    media: [
-      ["steps", "Finished porch steps and railing in Rhode Island."],
-      ["stair-cad", "My SolidWorks model of the steps and railing."],
-      ["shower", "The completed outdoor shower enclosure with a curved gate."],
-      ["cabinet", "My corner cabinet model shows the shelving, hanging space and drawers."],
-      ["cabinet-shop", "An unfinished cabinet in the shop. The open front shows how the divider and shelves create storage spaces of different heights."],
-      ["turned-bowls", "Four bowls I turned on a lathe. The profiles are similar, but the grain gives each rim a different pattern."]
-    ],
-    heading: "Design decisions before the first cut",
-    body: [
-      "For the porch, I had to account for the weight of a person on the steps, the available space and code requirements. For an outdoor shower, I tried several ways to attach the slats to the walls.",
-      "A custom cabinet gave me a different problem. The client needed to compare storage layouts. Showing the inside and outside of two designs made those choices visible before fabrication."
-    ]
-  },
   crane: {
     name: "Geared crane",
     category: "Design",
@@ -74,6 +37,45 @@ const projects = {
     body: [
       "I designed the two-stage gearbox and mounting brackets, assembled the crane in SolidWorks, laser-cut the gears and machined the brackets and shafts. The gear train multiplied motor torque by a factor of 10.56 before losses.",
       "We expected the load to rise one inch in 23 seconds. It took almost 86. For at least the first 50 seconds, the nylon line stretched while the weight stayed still. I’d try a lower-stretch line before changing the gear ratio."
+    ]
+  },
+  wind: {
+    name: "Savonius wind turbine",
+    cover: "rotor",
+    category: "Energy",
+    tools: "Fluid dynamics, 3D printing, wind tunnel testing",
+    summary: "Testing whether a blade inspired by bird feathers can reduce drag.",
+    intro: "Birds spread their feathers on the upstroke to let air through. Our senior design team explored whether the same idea could help a vertical-axis wind turbine. We wanted a blade that catches air as it advances and lets air through as it returns.",
+    media: [
+      ["flow", "Our team’s simulated airflow around a blade with 20 semicircular baffles."],
+      ["turbine", "A perforated test rotor with rows of small baffles."],
+      ["rotor", "The test fixture holds the rotor in the wind tunnel."]
+    ],
+    heading: "What happened in the tunnel",
+    body: [
+      "We compared modular, 3D-printed rotors against a conventional Savonius rotor. The conventional rotor spun faster across the wind speeds we tested. At 10.2 m/s it reached about 678 rpm, compared with 273 and 294 rpm for the two baffled designs.",
+      "Rotational speed tells only part of the story. Measuring torque under load is the next step toward comparing power output."
+    ]
+  },
+  wood: {
+    name: "Custom woodwork",
+    cover: "turned-bowls",
+    category: "Design",
+    tools: "SolidWorks, carpentry, woodturning",
+    summary: "Custom carpentry for clients and a set of four bowls I turned on a lathe.",
+    intro: "At Amy’s Custom Woodwork, I used SolidWorks to show clients how a piece would look and to give the shop a cut list and reference dimensions. I also helped build the pieces.",
+    media: [
+      ["steps", "Finished porch steps and railing in Rhode Island."],
+      ["stair-cad", "My SolidWorks model of the steps and railing."],
+      ["shower", "The completed outdoor shower enclosure with a curved gate."],
+      ["cabinet", "My corner cabinet model shows the shelving, hanging space and drawers."],
+      ["cabinet-shop", "An unfinished cabinet in the shop. The open front shows how the divider and shelves create storage spaces of different heights."],
+      ["turned-bowls", "Four bowls I turned on a lathe. The profiles are similar, but the grain gives each rim a different pattern."]
+    ],
+    heading: "Design decisions before the first cut",
+    body: [
+      "For the porch, I had to account for the weight of a person on the steps, the available space and code requirements. For an outdoor shower, I tried several ways to attach the slats to the walls.",
+      "A custom cabinet gave me a different problem. The client needed to compare storage layouts. Showing the inside and outside of two designs made those choices visible before fabrication."
     ]
   },
   radio: {
@@ -124,9 +126,9 @@ function render(category) {
   const entries = Object.entries(projects).filter(([,p]) => category === 'All' || category === p.category);
   tiles.innerHTML = entries.map(([id,p]) => `
     <a href="#project/${id}" class="tile" data-project="${id}" aria-haspopup="dialog">
-      <span class="cover"><img src="${asset(p.cover || p.media[0][0])}" alt="" loading="lazy">${p.media[0][2] ? '<span class="video-label">Video</span>' : ''}</span>
+      <span class="cover"><img src="${asset(p.cover || p.media[0][0])}" alt="" width="600" height="400" loading="lazy">${p.media[0][2] ? '<span class="video-label">Video</span>' : ''}</span>
       <span class="tag">${p.category}</span>
-      <span class="title">${p.name}<svg class="open" aria-hidden="true"><use href="#plus"/></svg></span>
+      <span class="title">${p.name}<svg class="open" aria-hidden="true"><use href="#arrow"/></svg></span>
       <span class="summary">${p.summary}</span>
     </a>`).join('');
   document.querySelector('#count').textContent = entries.length + (entries.length === 1 ? ' project' : ' projects');
@@ -172,13 +174,13 @@ function craneComparison() {
   <a class="btn resume brief" href="assets/Crane-Boom-Study.pdf" download>Download study (PDF) <svg aria-hidden="true"><use href="#download"/></svg></a>`;
 }
 
-function showProject(id) {
+function showProject(id, view) {
   const p = projects[id];
   const crane = id === 'crane';
   dialog.classList.toggle('crane-study',crane);
   const thumbnails = p.views ? p.views.map((label,i) =>
     `<button type="button" data-item="${i}">${label}</button>`).join('') : p.media.length === 1 ? '' : p.media.map(([src,alt,video],i) =>
-    `<button type="button" class="${video ? 'video-thumb' : ''}" aria-label="View ${video ? 'video' : 'image'}. ${alt}" data-item="${i}"><img alt="" src="${asset(src)}"></button>`).join('');
+    `<button type="button" class="${video ? 'video-thumb' : ''}" aria-label="View ${video ? 'video' : 'image'}. ${alt}" data-item="${i}"><img width="69" height="49" alt="" src="${asset(src)}"></button>`).join('');
   story.innerHTML = `<div class="tools">${p.tools}</div>
     <h2 id="project-title">${p.name}</h2><p>${p.intro}</p>
     <div class="gallery">
@@ -203,11 +205,16 @@ function showProject(id) {
     const [src,caption,video] = p.media[i];
     story.querySelector('figure').innerHTML = video
       ? `<video aria-label="${caption}" controls playsinline muted preload="metadata" poster="${asset(src)}" src="assets/${video}"></video><figcaption>${caption}</figcaption>`
-      : `<button class="expand" aria-label="View full size"><img alt="${caption}" src="${asset(src)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></span></button><figcaption>${caption}</figcaption>`;
+      : `<button class="expand" aria-label="View full size"><img width="1200" height="680" alt="${caption}" src="${asset(src)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></span></button><figcaption>${caption}</figcaption>`;
     story.querySelectorAll('[data-item]').forEach(el => el.setAttribute('aria-pressed', Number(el.dataset.item) === i));
   }
-  story.querySelectorAll('[data-item]').forEach(el => el.onclick = () => select(Number(el.dataset.item)));
-  select(0);
+  story.querySelectorAll('[data-item]').forEach(el => el.onclick = () => {
+    const i = Number(el.dataset.item);
+    select(i);
+    const suffix = i ? '/' + p.media[i][0] : '';
+    history.replaceState(history.state, '', '#project/' + id + suffix);
+  });
+  select(Math.max(0, p.media.findIndex(([src]) => src === view)));
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -220,7 +227,8 @@ document.addEventListener('click', e => {
   if (trigger && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
     e.preventDefault();
     history.pushState({project:true},'',trigger.hash);
-    showProject(trigger.dataset.project);
+    const [,id,view] = trigger.hash.split('/');
+    showProject(id,view);
   }
   if (e.target.closest('.menu')) toggleMenu(!nav.classList.contains('shown'));
   else toggleMenu(false);
@@ -242,12 +250,15 @@ dialog.addEventListener('close', () => {
 });
 function followLink() {
   if (viewer.open) viewer.close();
-  const id = location.hash.slice('#project/'.length);
+  const [,id,view] = location.hash.split('/');
   if (location.hash.startsWith('#project/') && Object.hasOwn(projects,id)) {
     if (!history.state?.project) document.querySelector('#projects').scrollIntoView({behavior:'instant'});
-    showProject(id);
+    showProject(id,view);
   } else if (dialog.open) dialog.close();
 }
+document.addEventListener('focusin', e => {
+  if (nav.classList.contains('shown') && !nav.contains(e.target) && e.target !== menu) toggleMenu(false);
+});
 window.addEventListener('popstate',followLink);
 followLink();
 document.addEventListener('keydown', e => {
@@ -265,5 +276,12 @@ function currentSection() {
     else link.removeAttribute('aria-current');
   });
 }
-window.addEventListener('scroll',currentSection,{passive:true});
+let sectionFrame;
+window.addEventListener('scroll',() => {
+  if (!sectionFrame) sectionFrame = requestAnimationFrame(() => {
+    currentSection();
+    sectionFrame = null;
+  });
+},{passive:true});
+window.addEventListener('resize',currentSection);
 currentSection();
