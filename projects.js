@@ -59,14 +59,21 @@ const projects = {
   crane: {
     name: "Geared crane",
     category: "Design",
-    tools: "SolidWorks, machining, laser cutting",
-    summary: "Designing a two-stage gearbox to lift a 10 lb load.",
-    intro: "For a mechanics-based design course, our team built a small crane powered by a DC motor. I calculated the drivetrain, designed the gears and mounting brackets, and put the assembly together in CAD.",
-    media: [["crane", "My exploded assembly drawing with the boom profiles, shafts, gears, brackets and motor."]],
-    heading: "Where the extra minute went",
+    tools: "SolidWorks · ANSYS Mechanical · Machining",
+    summary: "Why did our crane boom bend nearly twice as far as we predicted?",
+    intro: "Our crane lifted 10 lb, but the acrylic boom bent nearly twice as far as our hand calculation predicted. I took the assembly back into ANSYS to see how closely I could reproduce the test.",
+    cover: "boom-cover",
+    views: ["Deflection", "Mesh", "Stress", "Assembly"],
+    media: [
+      ["boom-deflection", "I applied 10 lbf at the center of the outer shaft. The free end dropped 4.12 mm in the model. The plot magnifies vertical motion 20 times."],
+      ["boom-mesh", "The refined mesh follows the shaft holes in the acrylic rails. I kept the finer 1.5 mm sizing on the shafts in both runs."],
+      ["boom-stress", "The highest tensile stress in the acrylic appeared at a shaft hole. The local peak of 5.67 MPa depends on how the model connects the shaft to the rail."],
+      ["crane", "My exploded SolidWorks drawing shows the two acrylic rails, four shafts, gears, brackets and motor."]
+    ],
+    heading: "Building the drivetrain",
     body: [
-      "I laser-cut the gears and machined the brackets and shafts. The two stages multiplied motor torque by about 10.56 before losses. We adjusted the brackets and spacers until the shafts could turn freely.",
-      "We predicted about 23 seconds to lift the load one inch. The crane lifted 10 lb in just under 86 seconds. For at least the first 50 seconds, the nylon line stretched while the weight stayed still. I’d test a lower-stretch line before changing the gear ratio."
+      "I designed the two-stage gearbox and mounting brackets, assembled the crane in SolidWorks, laser-cut the gears and machined the brackets and shafts. The gear train multiplied motor torque by a factor of 10.56 before losses.",
+      "We expected the load to rise one inch in 23 seconds. It took almost 86. For at least the first 50 seconds, the nylon line stretched while the weight stayed still. I’d try a lower-stretch line before changing the gear ratio."
     ]
   },
   radio: {
@@ -131,14 +138,67 @@ filters.addEventListener('click', e => {
   render(e.target.textContent);
 });
 
+function craneComparison() {
+  const results = [
+    ['Hand calculation', 4.826, 'hand'],
+    ['ANSYS model', 4.123562, 'model'],
+    ['Physical test', 9.525, 'test']
+  ];
+  return `<section class="comparison" aria-labelledby="drop-title">
+    <div class="drop-head"><h3 id="drop-title">Vertical deflection</h3>
+      <div class="units" role="group" aria-label="Chart units">
+        <button data-unit="in" aria-label="Inches" aria-pressed="true">in</button>
+        <button data-unit="mm" aria-label="Millimeters" aria-pressed="false">mm</button>
+      </div>
+    </div>
+    <div class="drop-chart" aria-live="polite" aria-atomic="true">
+      ${results.map(([label,mm,key]) => `<div class="drop-row ${key}"><span>${label}</span>
+        <span class="track" aria-hidden="true"><i style="width:${100*mm/12.7}%"></i></span>
+        <b data-mm="${mm}"></b></div>`).join('')}
+      <div class="drop-axis"><span>0</span><span>Design limit · <span data-mm="12.7"></span></span></div>
+    </div>
+    <p>The boom stayed within the half-inch limit. The simulation predicted <strong>57% less deflection</strong> than we measured, even after I refined the mesh.</p>
+  </section>
+  <h3 class="story-label">Where could the extra movement come from?</h3>
+  <p>We shimmed four brackets on the crane so the shafts could turn freely. My model fixes three bracket feet to the ground and bonds the shafts to the rails. Those assumptions could make the assembly too stiff.</p>
+  <p>I’d repeat the lift with a gauge at each rail tip and track rotation at the mounts. That would help separate bending in the acrylic from movement at the base.</p>
+  <details class="study-notes">
+    <summary>Model assumptions and mesh check</summary>
+    <p><strong>Hand calculation.</strong> We treated each rail as a simply supported beam with an overhang. We split the load equally and neglected the holes, the boom’s weight and the lifting mechanism’s weight.</p>
+    <p><strong>Static model.</strong> I used two 24 × 2 × ¼ in acrylic rails (E = 3.3 GPa), four steel shafts and three steel brackets. The drawing specifies aluminum brackets. The ground supports the rear 5 in of each rail in compression and allows lift-off.</p>
+    <p><strong>Mesh check.</strong> Increasing the mesh from 2,725 to 11,362 elements reduced peak downward displacement from 4.28 to 4.12 mm (3.7%). Two runs show sensitivity to mesh size but do not establish convergence.</p>
+    <p><strong>Test comparison.</strong> Our team recorded a maximum deflection of ⅜ in. The report doesn’t specify the exact gauge location, so I compared that reading with the largest downward displacement in the model.</p>
+  </details>
+  <a class="btn resume brief" href="assets/Crane-Boom-Study.pdf" download>Download study (PDF) <svg aria-hidden="true"><use href="#download"/></svg></a>`;
+}
+
 function showProject(id) {
   const p = projects[id];
-  const thumbnails = p.media.length === 1 ? '' : p.media.map(([src,alt,video],i) =>
+  const crane = id === 'crane';
+  dialog.classList.toggle('crane-study',crane);
+  const thumbnails = p.views ? p.views.map((label,i) =>
+    `<button type="button" data-item="${i}">${label}</button>`).join('') : p.media.length === 1 ? '' : p.media.map(([src,alt,video],i) =>
     `<button type="button" class="${video ? 'video-thumb' : ''}" aria-label="View ${video ? 'video' : 'image'}. ${alt}" data-item="${i}"><img alt="" src="${asset(src)}"></button>`).join('');
   story.innerHTML = `<div class="tools">${p.tools}</div>
     <h2 id="project-title">${p.name}</h2><p>${p.intro}</p>
-    <div class="gallery"><figure aria-live="polite"></figure><div class="thumbs">${thumbnails}</div></div>
+    <div class="gallery">
+      ${p.views ? `<div class="plot-views" role="group" aria-label="Crane views">${thumbnails}</div>` : ''}
+      <figure aria-live="polite"></figure>
+      ${p.views ? '' : `<div class="thumbs">${thumbnails}</div>`}
+    </div>
+    ${crane ? craneComparison() : ''}
     <h3 class="story-label">${p.heading}</h3>${p.body.map(t => '<p>'+t+'</p>').join('')}`;
+  if (crane) {
+    function setUnit(unit) {
+      story.querySelectorAll('[data-unit]').forEach(btn => btn.setAttribute('aria-pressed',btn.dataset.unit === unit));
+      story.querySelectorAll('[data-mm]').forEach(el => {
+        const mm = Number(el.dataset.mm);
+        el.textContent = unit === 'in' ? (mm/25.4).toFixed(3)+' in' : mm.toFixed(2)+' mm';
+      });
+    }
+    story.querySelectorAll('[data-unit]').forEach(btn => btn.onclick = () => setUnit(btn.dataset.unit));
+    setUnit('in');
+  }
   function select(i) {
     const [src,caption,video] = p.media[i];
     story.querySelector('figure').innerHTML = video

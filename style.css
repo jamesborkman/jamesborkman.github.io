@@ -58,7 +58,6 @@ h2{font-size:clamp(2rem,2.8vw,2.65rem);letter-spacing:-.05em;line-height:1.2;fon
 .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
 .tile[data-project=wind] img{scale:1.34;transform-origin:50% 50%}
 .tile[data-project=wood] img{object-position:center 45%}
-.tile[data-project=crane] img{scale:1.35;object-position:30% 45%;transform-origin:28% 52%}
 .tile[data-project=grid] img{scale:1.56;transform-origin:53% 46%}
 .tile:hover img{transform:scale(1.045)}
 .tile:hover .title,.tile:hover .open{color:var(--blue)}
@@ -152,3 +151,51 @@ figcaption{font-size:.93rem;color:var(--text);background:#202a37;padding:10px 16
 .video-thumb img{opacity:.65}
 .video-thumb:after{top:50%;left:50%;transform:translate(-50%,-50%);background:none;border-width:7px 0 7px 11px}
 @media(max-width:390px){.thumbs{gap:6px}.thumbs button{max-width:17%}}
+
+/* Geared crane study */
+dialog.crane-study{width:min(870px,95vw)}
+.crane-study h2{margin-bottom:14px}
+.crane-study .gallery{margin:21px 0 32px}
+.crane-study .gallery figure img{height:auto;aspect-ratio:30/17}
+.crane-study .expand span{top:9px;bottom:auto}
+.plot-views,.units{display:flex;gap:3px;border-radius:9px;background:#0a1019;padding:4px;width:fit-content}
+.plot-views{margin-bottom:12px}
+.plot-views button,.units button{border-radius:6px;font-size:.9rem;font-weight:700;color:var(--text);padding:6px 16px}
+.plot-views button:hover,.units button:hover{color:white;background:var(--line)}
+.plot-views button[aria-pressed=true],.units button[aria-pressed=true]{background:#233e5a;color:#b5daff}
+.comparison{padding:24px 0 12px;border-block:1px solid var(--line)}
+.drop-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-right:40px}
+.drop-head h3{font-size:1.46rem;letter-spacing:-.035em;line-height:1.25}
+.units button{min-width:42px;font:500 .88rem/1.5 var(--mono);padding:5px}
+.drop-chart{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:22px;margin:16px 0 20px;font-size:1rem}
+.drop-row{display:contents}
+.drop-row b,.drop-axis{font:500 .92rem/1.5 var(--mono)}
+.drop-row b{text-align:right}
+.track{padding-block:13px;border-right:1px dashed #78899d;background:linear-gradient(90deg,#38465999 1px,transparent 1px) 0 0/25% 100%}
+.track i{height:13px;display:block;background:#abbaca;border-radius:0 3px 3px 0}
+.model i{background:var(--blue)}
+.model b{color:var(--blue)}
+.test i{background:#ffbf69}
+.test b{color:#ffbf69}
+.drop-axis{grid-column:2;display:flex;justify-content:space-between;color:#abbaca;font-size:.76rem;margin-top:4px}
+.study-notes{border-block:1px solid var(--line);margin:20px 0}
+.study-notes summary{cursor:pointer;color:var(--blue);font-weight:700;padding:14px 0}
+.study-notes p{font-size:.96rem;margin:0 0 16px}
+.crane-study .brief{margin:0 0 5px}
+@media(max-width:640px){
+ .crane-study .dialog-inner{padding-inline:16px}
+ .crane-study .tools{font-size:.7rem}
+ .crane-study p{font-size:.97rem}
+ .crane-study figcaption{font-size:.86rem;padding:10px 12px}
+ .crane-study .expand span{width:28px;height:28px;right:4px;top:4px}
+ .plot-views{width:100%;justify-content:space-between}
+ .plot-views button{font-size:clamp(.71rem,3.45vw,.88rem);flex:auto;padding:8px 2px}
+ .drop-head h3{font-size:1.15rem}
+ .drop-chart{grid-template-columns:1fr auto;font-size:.93rem;row-gap:6px}
+ .drop-row b{grid-column:2}
+ .track{grid-column:1/-1;grid-row:2;padding:0 0 8px}
+ .model .track{grid-row:4}
+ .test .track{grid-row:6}
+ .track i{height:10px}
+ .drop-axis{grid-column:1/-1;margin-top:-5px}
+}
