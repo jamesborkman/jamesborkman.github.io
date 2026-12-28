@@ -3,58 +3,71 @@ const projects = {
     name: "Bio-inspired robot",
     category: "Robotics",
     tools: "SolidWorks, Python, 3D printing",
-    summary: "Rebuilding a six-legged robot that can right itself on uneven ground.",
-    intro: "A cockroach can use its wings to get back on its feet. At the Johns Hopkins Terradynamics Lab, I helped rebuild Omni-Roach, a six-legged robot with a pair of moving shells. We started from a graduate student’s earlier design.",
+    summary: "I rebuilt the chassis, wired the drive system and wrote the Python controls for a six-legged robot.",
+    intro: "At Johns Hopkins’ Terradynamics Lab, I worked from a graduate student’s earlier Omni-Roach design. Our goal was to study how a robot can get back on its feet on uneven terrain.",
     cover: "robot",
+    contributions: [
+      ["Chassis", "I revised the SolidWorks assembly, machined the metal components and 3D-printed plastic parts. I used rough-terrain tests to guide the next chassis changes."],
+      ["Controls", "I wired the six motors and power supply, then wrote Python controls for keyboard input and repeatable movement sequences."],
+      ["Sensing", "I led the mechanical integration of force sensors and helped set up and calibrate 12 cameras. I used MATLAB to compare frame timing across cameras."]
+    ],
     media: [
       ["robot-demo", "Rollover test on grass. The robot rises onto its side, swings its weighted tail and rolls upright.", "robot-demo.mp4"],
-      ["robot", "The drive base with six motors, curved legs and onboard batteries."],
-      ["robot-cad", "SolidWorks model of the drive base. The homepage illustration is based on this assembly."],
+      ["robot", "I wired the six drive motors to the onboard power supply and wrote the controls for their movement."],
+      ["robot-cad", "The drive assembly I revised in SolidWorks, based on the lab’s earlier design."],
       ["robot-legs", "The curved legs and motors beneath the raised shell."],
       ["robot-rocks", "Testing the robot against a rock on uneven ground."]
     ],
-    heading: "From chassis to controls",
+    heading: "How the robot rights itself",
     body: [
-      "I revised the chassis in SolidWorks, machined metal components and 3D printed plastic parts. I wired the motors and power supply, then wrote Python controls for both keyboard input and programmed movements.",
-      "Testing on uneven terrain informed the next chassis changes. I also led the mechanical work to integrate force sensing and helped synchronize 12 cameras so our team could study motion from multiple angles."
+      "In the grass test, the robot opens its shells and rocks onto its side. A swing of the weighted tail carries it back onto its feet. The video shows one successful recovery. To study repeatability, I’d compare trials across different surfaces and starting orientations."
     ]
   },
   crane: {
     name: "Geared crane",
     category: "Design",
     tools: "SolidWorks · ANSYS Mechanical · Machining",
-    summary: "Why did our crane boom bend nearly twice as far as we predicted?",
-    intro: "Our crane lifted 10 lb, but the acrylic boom bent nearly twice as far as our hand calculation predicted. I took the assembly back into ANSYS to see how closely I could reproduce the test.",
+    summary: "I designed the gear train, machined the shafts and brackets, then modeled boom deflection in ANSYS.",
+    intro: "Our three-person team built a motorized crane to lift 10 lb. The acrylic boom bent nearly twice as far as our hand calculation predicted.",
     cover: "boom-cover",
     views: ["Deflection", "Mesh", "Stress", "Assembly"],
+    contributions: [
+      ["Drivetrain", "I calculated the gear ratio and proposed a parallel layout that reduced the shaft count. I built the initial CAD assembly and laser-cut both the test gears and the final set."],
+      ["Fabrication", "I redesigned the mounting brackets and machined all the metal parts. A teammate and I shimmed the brackets with washers until the shafts turned freely."],
+      ["Analysis", "After the team test, I revisited the boom in ANSYS and compared vertical displacement across two meshes with our hand calculation and measured deflection."]
+    ],
     media: [
       ["boom-deflection", "I applied 10 lbf at the center of the outer shaft. The free end dropped 4.12 mm in the model. The plot magnifies vertical motion 20 times."],
       ["boom-mesh", "The refined mesh follows the shaft holes in the acrylic rails. I kept the finer 1.5 mm sizing on the shafts in both runs."],
       ["boom-stress", "The highest tensile stress in the acrylic appeared at a shaft hole. The local peak of 5.67 MPa depends on how the model connects the shaft to the rail."],
-      ["crane", "My exploded SolidWorks drawing shows the two acrylic rails, four shafts, gears, brackets and motor."]
+      ["crane", "I built the initial SolidWorks assembly and designed the gears and brackets. A teammate updated the final assembly and produced this exploded view."]
     ],
-    heading: "Building the drivetrain",
+    heading: "Why the lift took longer",
     body: [
-      "I designed the two-stage gearbox and mounting brackets, assembled the crane in SolidWorks, laser-cut the gears and machined the brackets and shafts. The gear train multiplied motor torque by a factor of 10.56 before losses.",
-      "We expected the load to rise one inch in 23 seconds. It took almost 86. For at least the first 50 seconds, the nylon line stretched while the weight stayed still. I’d try a lower-stretch line before changing the gear ratio."
+      "The two gear stages gave a theoretical torque multiplication of 10.56. We predicted a one-inch lift in 23 seconds. The crane took almost 86 seconds, and the nylon line stretched for at least 50 seconds before the weight moved. I’d test a lower-stretch line before changing the gear ratio."
     ]
   },
   wind: {
     name: "Savonius wind turbine",
     cover: "rotor",
     category: "Energy",
-    tools: "Fluid dynamics, 3D printing, wind tunnel testing",
-    summary: "Testing whether a blade inspired by bird feathers can reduce drag.",
-    intro: "Birds spread their feathers on the upstroke to let air through. Our senior design team explored whether the same idea could help a vertical-axis wind turbine. We wanted a blade that catches air as it advances and lets air through as it returns.",
+    tools: "SolidWorks, 3D printing, wind tunnel testing",
+    summary: "I developed rotor concepts, built CAD models and tested my 3D-printed turbines in a wind tunnel.",
+    intro: "Our five-person senior design team took inspiration from the way birds spread their feathers. Could openings in a turbine blade let air through on the return stroke while still catching wind on the driving stroke?",
+    contributions: [
+      ["Concepts", "I led rotor and baffle design. I developed blade concepts that varied the openings and the shape of the baffles directing air through them."],
+      ["Prototypes", "I modeled the rotors in CAD and 3D-printed the test pieces. Slotted end caps let us swap blades and baffles without rebuilding the whole rotor."],
+      ["Testing", "I tested the printed designs against a conventional Savonius rotor in the wind tunnel. I compared rotational speed at the same wind speeds to see which designs performed best."]
+    ],
     media: [
       ["flow", "Our team’s simulated airflow around a blade with 20 semicircular baffles."],
-      ["turbine", "A perforated test rotor with rows of small baffles."],
-      ["rotor", "The test fixture holds the rotor in the wind tunnel."]
+      ["turbine", "One of the rotors I modeled and 3D-printed for the wind tunnel."],
+      ["rotor", "I tested my printed rotors in the wind tunnel on a platform a teammate developed."]
     ],
-    heading: "What happened in the tunnel",
+    heading: "What the team measured",
     body: [
-      "We compared modular, 3D-printed rotors against a conventional Savonius rotor. The conventional rotor spun faster across the wind speeds we tested. At 10.2 m/s it reached about 678 rpm, compared with 273 and 294 rpm for the two baffled designs.",
-      "Rotational speed tells only part of the story. Measuring torque under load is the next step toward comparing power output."
+      "At a wind speed of 10.2 m/s, the conventional rotor reached 678 rpm. Our two baffled designs reached 273 and 294 rpm. The conventional rotor spun faster at every wind speed we tested.",
+      "I’d measure torque under load next. Speed alone can’t tell us how much power each design delivers."
     ]
   },
   wood: {
@@ -62,8 +75,13 @@ const projects = {
     cover: "turned-bowls",
     category: "Design",
     tools: "SolidWorks, carpentry, woodturning",
-    summary: "Custom carpentry for clients and a set of four bowls I turned on a lathe.",
-    intro: "At Amy’s Custom Woodwork, I used SolidWorks to show clients how a piece would look and to give the shop a cut list and reference dimensions. I also helped build the pieces.",
+    summary: "I modeled client designs in SolidWorks, prepared cut lists and helped build four custom pieces.",
+    intro: "At Amy’s Custom Woodwork in Rhode Island, I worked directly with clients and the shop owner. I introduced SolidWorks to help clients compare designs before we cut material.",
+    contributions: [
+      ["Cabinetry", "I worked through several layouts with a client, then modeled the two finalists so the client could compare shelf, drawer and hanging space."],
+      ["Carpentry", "I designed the porch steps around the site dimensions, load and code requirements. For the outdoor shower, I developed several ways to attach the slats to the walls."],
+      ["Shop drawings", "I turned my models into cut lists, dimensions and reference views for the woodworkers and helped build the pieces."]
+    ],
     media: [
       ["steps", "Finished porch steps and railing in Rhode Island."],
       ["stair-cad", "My SolidWorks model of the steps and railing."],
@@ -72,43 +90,52 @@ const projects = {
       ["cabinet-shop", "An unfinished cabinet in the shop. The open front shows how the divider and shelves create storage spaces of different heights."],
       ["turned-bowls", "Four bowls I turned on a lathe. The profiles are similar, but the grain gives each rim a different pattern."]
     ],
-    heading: "Design decisions before the first cut",
+    heading: "Personal work on the lathe",
     body: [
-      "For the porch, I had to account for the weight of a person on the steps, the available space and code requirements. For an outdoor shower, I tried several ways to attach the slats to the walls.",
-      "A custom cabinet gave me a different problem. The client needed to compare storage layouts. Showing the inside and outside of two designs made those choices visible before fabrication."
+      "I turned the four bowls in the gallery myself. The profiles are similar, but the grain gives each rim a different pattern."
     ]
   },
   radio: {
     name: "FM radio receiver",
     category: "Electronics",
     tools: "Circuit design, prototyping, instrumentation",
-    summary: "Building a tuning circuit with a hand-wound coil and a homemade capacitor.",
-    intro: "Our electronics team built a receiver to turn a weak radio signal into sound. We made the antenna, wound a copper coil and built a variable capacitor from metal plates.",
+    summary: "I designed, built and tested the receiver, from the hand-wound coil to the speaker output.",
+    intro: "I handled the radio build from circuit design through troubleshooting. The goal was to tune a station using components I could make and adjust by hand.",
+    contributions: [
+      ["Circuit", "I assembled the receiver on a breadboard, built the antenna and wound the copper coil for the tuning circuit."],
+      ["Tuning", "I built two versions of the variable capacitor. For the second, I used screws to adjust the spacing between two metal plates."],
+      ["Debugging", "I changed the potentiometer setting, measured resistance with a multimeter and compared the output on an oscilloscope. I also laid out a two-layer circuit board."]
+    ],
     media: [
       ["circuit", "Testing the breadboard circuit with the speaker and homemade tuning components."],
-      ["capacitor", "Metal plates and screws let us adjust the capacitor spacing."],
-      ["radio", "A rendering of the circuit board layout."]
+      ["capacitor", "My second capacitor design used screws to adjust the gap between the metal plates."],
+      ["radio", "My two-layer circuit board layout, shown as a rendering."]
     ],
-    heading: "What we could hear",
+    heading: "What I could hear",
     body: [
-      "We measured an audio-frequency signal on the oscilloscope and heard static from the speaker. We couldn’t tune in a clear station. Even touching the inductor changed the output, which showed us how sensitive the circuit was to small changes in its components."
+      "I measured an audio-frequency signal and heard static from the speaker, but I couldn’t isolate a clear FM station. Touching the coil changed the sound. I’d start the next round of testing by fixing the coil in place and measuring how the tuning frequency changes as I adjust the plate spacing."
     ]
   },
   grid: {
     name: "New York grid model",
     category: "Energy",
     tools: "MATLAB, MATPOWER, optimal power flow",
-    summary: "Modeling new data center demand and offshore wind across 11 load zones.",
-    intro: "A teammate and I used MATPOWER to explore how data center growth and offshore wind could affect New York’s electrical grid. We adapted Cornell’s NYgrid test system and modeled four representative days each for 2026, 2030 and 2035.",
+    summary: "I built and ran the full MATLAB model, from hourly grid inputs to scenario comparisons and plots.",
+    intro: "I modeled how adding data centers and offshore wind could affect New York’s 11 electricity load zones. I handled the modeling, code, scenario design and analysis myself.",
+    contributions: [
+      ["Network", "I adapted Cornell’s NYgrid network in MATPOWER, reduced it from 140 buses to 57 and prepared 2026 NYISO data for the baseline case."],
+      ["Scenarios", "I wrote the MATLAB code to run hourly optimal power flow for four representative days in 2026, 2030 and 2035. I varied demand and offshore wind while keeping transmission capacity fixed."],
+      ["Analysis", "I generated the plots and compared generation, production cost and unmet demand. I used the data center scenario as a baseline to isolate the effect of adding offshore wind."]
+    ],
     media: [
-      ["grid", "Modeled generation and imports over a July peak day in the 2026 case."],
+      ["grid", "My plot of generation and imports over a July peak day in the 2026 case."],
       ["demand", "Energy demand left unmet across the 96 hours modeled for each year."],
       ["cost", "Modeled production costs over the same hours, excluding penalties for unmet demand."]
     ],
-    heading: "Where wind helped",
+    heading: "What adding wind changed",
     body: [
-      "In our 2035 data center scenario, adding offshore wind reduced unmet demand from 47.3 to 26.2 GWh across the four modeled days.",
-      "We held the transmission network fixed, which limited how much of the extra generation could reach areas of high demand. A full-year study would need a wider range of weather and demand conditions."
+      "In my 2035 data center scenario, offshore wind reduced unmet demand from 47.3 to 26.2 GWh over the 96 hours I modeled. Transmission congestion limited how much additional generation could reach the areas that needed it.",
+      "The four days capture a sample of grid conditions. I’d run a full year of hourly data before using the result to estimate annual energy shortfalls."
     ]
   }
 };
@@ -183,6 +210,11 @@ function showProject(id, view) {
     `<button type="button" class="${video ? 'video-thumb' : ''}" aria-label="View ${video ? 'video' : 'image'}. ${alt}" data-item="${i}"><img width="69" height="49" alt="" src="${asset(src)}"></button>`).join('');
   story.innerHTML = `<div class="tools">${p.tools}</div>
     <h2 id="project-title">${p.name}</h2><p>${p.intro}</p>
+    <section class="contributions" aria-labelledby="my-work">
+      <div class="work-heading"><h3 id="my-work">My contributions</h3>
+      <button type="button" class="jump-media">${p.media[0][2] ? 'View video' : crane ? 'View plots' : 'View gallery'} <svg aria-hidden="true"><use href="#down"/></svg></button></div>
+      <dl>${p.contributions.map(([task,description])=>`<div><dt>${task}</dt><dd>${description}</dd></div>`).join('')}</dl>
+    </section>
     <div class="gallery">
       ${p.views ? `<div class="plot-views" role="group" aria-label="Crane views">${thumbnails}</div>` : ''}
       <figure aria-live="polite"></figure>
@@ -190,6 +222,12 @@ function showProject(id, view) {
     </div>
     ${crane ? craneComparison() : ''}
     <h3 class="story-label">${p.heading}</h3>${p.body.map(t => '<p>'+t+'</p>').join('')}`;
+  const gallery = story.querySelector('.gallery');
+  function goToMedia() {
+    gallery.querySelector('video, .expand').focus({preventScroll:true});
+    gallery.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  story.querySelector('.jump-media').onclick = goToMedia;
   if (crane) {
     function setUnit(unit) {
       story.querySelectorAll('[data-unit]').forEach(btn => btn.setAttribute('aria-pressed',btn.dataset.unit === unit));
@@ -217,6 +255,7 @@ function showProject(id, view) {
   select(Math.max(0, p.media.findIndex(([src]) => src === view)));
   dialog.showModal();
   dialog.scrollTop = 0;
+  if (view && p.media.some(([src]) => src === view)) goToMedia();
 }
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded',open);

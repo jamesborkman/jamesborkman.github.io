@@ -256,3 +256,33 @@ dialog[open]{transition:opacity .19s ease-out,transform .22s var(--ease)}
  .part{font-size:.69rem;min-height:33px;gap:3px}
  .legs{left:1%}.legs svg{display:none}
 }
+
+/* Role and deliverables */
+.portfolio-download{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:650;font-size:.93rem;min-height:36px;margin-top:6px}
+.portfolio-download:hover{text-decoration:underline;text-underline-offset:4px}
+.projects .heading{align-items:flex-start}
+.projects .filters{margin-top:4px}
+.contributions{margin:20px 0 25px}
+.contributions h3{font-size:1.18rem;letter-spacing:-.02em}
+.contributions dl{margin:10px 0 0;border-bottom:1px solid var(--line)}
+.contributions dl div{display:grid;grid-template-columns:118px 1fr;align-items:baseline;padding:11px 0;gap:14px}
+.contributions dt{color:var(--blue);font-size:.94rem;line-height:1.42}
+.contributions dd{white-space:normal;color:var(--text);font:500 .97rem/1.55 Manrope,Arial,sans-serif;text-wrap:pretty}
+@media(max-width:960px){.projects .filters{margin-top:0}.projects .heading{gap:9px}}
+@media(max-width:640px){
+ .contributions dl div{display:block}
+ .contributions dt,.contributions dd{display:inline;font-size:.92rem}
+ .contributions dt{margin-right:6px}
+ .contributions dt:after{content:'.'}
+ .contributions{margin:16px 0 18px}
+ dialog p{font-size:.97rem}
+}
+.work-heading,.jump-media{display:flex;align-items:center}
+.work-heading{justify-content:space-between;flex-wrap:wrap;gap:0 10px}
+.jump-media{min-height:40px;font-weight:650;font-size:.9rem;color:var(--blue);gap:6px}
+.jump-media:hover{text-decoration:underline;text-underline-offset:4px}
+.contributions dl{margin-top:4px}
+@media(max-width:480px){
+ .contributions h3{font-size:1.04rem}
+ .jump-media{font-size:.81rem;gap:3px}
+}
